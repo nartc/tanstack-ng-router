@@ -1,0 +1,43 @@
+import { assertInInjectionContext, type Injector, type Signal } from '@angular/core';
+import type {
+    AnyRouter,
+    RegisteredRouter,
+    ResolveUseLoaderData,
+    StrictOrFrom,
+    UseLoaderDataResult,
+} from '@tanstack/router-core';
+import { match } from './match';
+
+export interface LoaderDataBaseOptions<TRouter extends AnyRouter, TFrom, TStrict extends boolean, TSelected> {
+    select?: (match: ResolveUseLoaderData<TRouter, TFrom, TStrict>) => TSelected;
+    injector?: Injector;
+}
+
+export type LoaderDataOptions<
+    TRouter extends AnyRouter,
+    TFrom extends string | undefined,
+    TStrict extends boolean,
+    TSelected,
+> = StrictOrFrom<TRouter, TFrom, TStrict> & LoaderDataBaseOptions<TRouter, TFrom, TStrict, TSelected>;
+
+export type LoaderDataRoute<out TId> = <TRouter extends AnyRouter = RegisteredRouter, TSelected = unknown>(
+    opts?: LoaderDataBaseOptions<TRouter, TId, true, TSelected>,
+) => Signal<UseLoaderDataResult<TRouter, TId, true, TSelected>>;
+
+export function loaderData<
+    TRouter extends AnyRouter = RegisteredRouter,
+    const TFrom extends string | undefined = undefined,
+    TStrict extends boolean = true,
+    TSelected = unknown,
+>(
+    opts: LoaderDataOptions<TRouter, TFrom, TStrict, TSelected>,
+): Signal<UseLoaderDataResult<TRouter, TFrom, TStrict, TSelected>> {
+    !opts.injector && assertInInjectionContext(loaderData);
+
+    return match({
+        from: opts.from!,
+        strict: opts.strict,
+        injector: opts.injector,
+        select: (s) => (opts.select ? opts.select(s.loaderData) : s.loaderData),
+    }) as Signal<UseLoaderDataResult<TRouter, TFrom, TStrict, TSelected>>;
+}
