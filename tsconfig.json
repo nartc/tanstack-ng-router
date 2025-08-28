@@ -1,45 +1,44 @@
 /* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
 /* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
-  "compileOnSave": false,
-  "compilerOptions": {
-    "strict": true,
-    "noImplicitOverride": true,
-    "noPropertyAccessFromIndexSignature": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    "skipLibCheck": true,
-    "isolatedModules": true,
-    "experimentalDecorators": true,
-    "paths": {
-      "router": [
-        "./dist/router"
-      ]
+    "compileOnSave": false,
+    "compilerOptions": {
+        "strict": true,
+        "noImplicitOverride": true,
+        "noPropertyAccessFromIndexSignature": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        "skipLibCheck": true,
+        "isolatedModules": true,
+        "experimentalDecorators": true,
+        "paths": {
+            "@nartc/tanstack-ng-router-experimental": ["./dist/router"]
+        },
+        "importHelpers": true,
+        "target": "ES2022",
+        "module": "preserve",
+        "verbatimModuleSyntax": true
     },
-    "importHelpers": true,
-    "target": "ES2022",
-    "module": "preserve"
-  },
-  "angularCompilerOptions": {
-    "enableI18nLegacyMessageIdFormat": false,
-    "strictInjectionParameters": true,
-    "strictInputAccessModifiers": true,
-    "typeCheckHostBindings": true,
-    "strictTemplates": true
-  },
-  "files": [],
-  "references": [
-    {
-      "path": "./projects/router/tsconfig.lib.json"
+    "angularCompilerOptions": {
+        "enableI18nLegacyMessageIdFormat": false,
+        "strictInjectionParameters": true,
+        "strictInputAccessModifiers": true,
+        "typeCheckHostBindings": true,
+        "strictTemplates": true
     },
-    {
-      "path": "./projects/router/tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/sink/tsconfig.app.json"
-    },
-    {
-      "path": "./projects/sink/tsconfig.spec.json"
-    }
-  ]
+    "files": [],
+    "references": [
+        {
+            "path": "./projects/router/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/router/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/sink/tsconfig.app.json"
+        },
+        {
+            "path": "./projects/sink/tsconfig.spec.json"
+        }
+    ]
 }
